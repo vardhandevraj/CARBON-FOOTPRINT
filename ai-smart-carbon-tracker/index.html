@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Carbon Footprint Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Authentication Screen -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card glass">
+      <h1>AI Smart Carbon Footprint Tracker</h1>
+      <p>Built for students and future-ready campuses.</p>
+
+      <div class="auth-tabs">
+        <button id="loginTab" class="tab-btn active" type="button">Login</button>
+        <button id="signupTab" class="tab-btn" type="button">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" type="text" placeholder="Enter username" required />
+        <button type="submit" class="primary-btn">Login</button>
+      </form>
+
+      <form id="signupForm" class="auth-form">
+        <label for="signupUsername">Create Username</label>
+        <input id="signupUsername" type="text" placeholder="Choose username" required />
+        <button type="submit" class="primary-btn">Create Account</button>
+      </form>
+
+      <p id="authMessage" class="auth-message"></p>
+    </div>
+  </section>
+
+  <!-- Main Application -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar glass">
+      <div class="brand-block">
+        <h2>ECOworld</h2>
+        <p>Campus Climate OS</p>
+      </div>
+
+      <button id="mobileNavToggle" class="mobile-nav-toggle" type="button">☰ Menu</button>
+
+      <nav id="sidebarNav" class="sidebar-nav">
+        <button class="nav-btn active" data-section="dashboardSection">Dashboard</button>
+        <button class="nav-btn" data-section="calculatorSection">Calculator</button>
+        <button class="nav-btn" data-section="leaderboardSection">Leaderboard</button>
+        <button class="nav-btn" data-section="challengesSection">Challenges</button>
+        <button class="nav-btn" data-section="profileSection">Profile</button>
+        <button class="nav-btn" data-section="adminSection">Admin</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p id="sidebarUser">@student</p>
+        <button id="logoutBtn" class="nav-btn" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header glass">
+        <div>
+          <h1 id="welcomeText">Welcome</h1>
+          <p>Track, reduce and gamify your carbon impact.</p>
+        </div>
+        <span class="live-dot">Live Campus Analytics</span>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="dashboardSection" class="content-section active">
+        <div class="dashboard-shell">
+          <div class="dashboard-top-row">
+            <article class="campus-meter glass">
+              <h3>Campus Emissions Today</h3>
+              <p><span id="campusCarbonValue">0</span> kg CO2</p>
+              <span class="soft-text">Live student activity contribution</span>
+            </article>
+            <article class="card glass dashboard-spotlight">
+              <h4>Daily Action</h4>
+              <p id="dailyChallengeText">No challenge loaded</p>
+              <button id="completeChallengeBtn" class="secondary-btn" type="button">Complete +30 XP</button>
+            </article>
+          </div>
+
+          <div class="dashboard-kpi-row">
+            <article class="card glass kpi-card">
+              <h4>Current Score</h4>
+              <p id="scoreCardValue" class="big-number">0.0</p>
+              <span id="scoreCardStatus" class="status-chip low">Low</span>
+            </article>
+            <article class="card glass kpi-card">
+              <h4>Total XP</h4>
+              <p id="xpValue" class="big-number">0</p>
+              <span id="levelValue" class="soft-text">Beginner</span>
+            </article>
+            <article class="card glass kpi-card">
+              <h4>Tree Offset</h4>
+              <p id="treeCountValue" class="big-number">0</p>
+              <div id="treeVisual" class="tree-visual"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-main-grid">
+            <div class="dashboard-left-col">
+              <article class="card glass">
+                <div class="card-title-row">
+                  <h4>Weekly Carbon Trend</h4>
+                  <span>Last 7 entries</span>
+                </div>
+                <canvas id="weeklyChart"></canvas>
+              </article>
+
+              <article class="card glass">
+                <div class="card-title-row">
+                  <h4>Monthly Carbon Trend</h4>
+                  <span>Last 30 days</span>
+                </div>
+                <canvas id="monthlyChart"></canvas>
+              </article>
+
+              <article class="card glass">
+                <div class="card-title-row">
+                  <h4>Carbon History</h4>
+                  <span>Recent calculations</span>
+                </div>
+                <div id="historyList" class="history-list"></div>
+              </article>
+            </div>
+
+            <div class="dashboard-right-col">
+              <article class="card glass dashboard-chat-card">
+                <div class="card-title-row">
+                  <h4>Climate Coach</h4>
+                  <span>Ask practical reduction questions</span>
+                </div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <form id="chatForm" class="chat-form">
+                  <input id="chatInput" type="text" placeholder="Ask: how to reduce this week's score?" required />
+                  <button type="submit" class="primary-btn">Send</button>
+                </form>
+              </article>
+
+              <article class="card glass">
+                <div class="card-title-row">
+                  <h4>Air Quality and Weather</h4>
+                  <span>OpenWeather live auto updates</span>
+                </div>
+                <form id="aqiForm" class="aqi-form">
+                  <input id="cityInput" type="text" placeholder="Enter city (e.g., Bengaluru)" />
+                  <button type="submit" class="secondary-btn">Update Now</button>
+                </form>
+                <p id="aqiLiveStatus" class="soft-text">Live updates: idle</p>
+                <div id="aqiResult" class="aqi-result">
+                  <p>City: <strong id="aqiCity">-</strong></p>
+                  <p>Weather: <strong id="aqiWeather">-</strong></p>
+                  <p>AQI: <strong id="aqiValue">-</strong></p>
+                  <p>Last Updated: <strong id="aqiUpdatedAt">-</strong></p>
+                  <p id="aqiMessage">Pollution guidance will appear here.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calculator -->
+      <section id="calculatorSection" class="content-section">
+        <article class="card glass calc-card">
+          <h3>Carbon Footprint Calculator</h3>
+          <p>Submit daily lifestyle choices and get your score instantly.</p>
+
+          <form id="calculatorForm" class="calculator-form">
+            <label for="transport">Transport Mode</label>
+            <select id="transport" required>
+              <option value="walk">Walk</option>
+              <option value="bike">Bike</option>
+              <option value="bus">Bus</option>
+              <option value="car">Car</option>
+            </select>
+
+            <label for="electricity">Electricity Usage (hours/day)</label>
+            <input id="electricity" type="number" min="0" max="24" step="0.5" required />
+
+            <label for="food">Food Type</label>
+            <select id="food" required>
+              <option value="veg">Veg</option>
+              <option value="mixed">Mixed</option>
+              <option value="non-veg">Non-Veg</option>
+            </select>
+
+            <button type="submit" class="primary-btn">Calculate Carbon Score</button>
+          </form>
+
+          <div id="calcResult" class="calc-result hidden">
+            <h4>Result</h4>
+            <p>Total Carbon Score: <strong id="resultScore">0</strong> kg CO2/day</p>
+            <p>Risk Level: <strong id="resultLevel">Low</strong></p>
+            <p>Tree Offset: <strong id="resultTrees">0</strong> trees needed</p>
+            <div id="resultTreeVisual" class="tree-visual"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Leaderboard -->
+      <section id="leaderboardSection" class="content-section">
+        <article class="card glass">
+          <div class="card-title-row">
+            <h3>Campus Leaderboard</h3>
+            <span>Top eco performers this month</span>
+          </div>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Student</th>
+                  <th>Badge</th>
+                  <th>Avg Carbon Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Challenges -->
+      <section id="challengesSection" class="content-section">
+        <div class="cards-grid wide-grid">
+          <article class="card glass">
+            <h3>Daily Eco Challenges</h3>
+            <div id="challengeList" class="challenge-list"></div>
+          </article>
+          <article class="card glass">
+            <h3>Achievement Badges</h3>
+            <div id="badgeList" class="badge-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section id="profileSection" class="content-section">
+        <article class="card glass profile-card">
+          <h3>Student Profile</h3>
+          <p><strong>Username:</strong> <span id="profileUsername">-</span></p>
+          <p><strong>Level:</strong> <span id="profileLevel">-</span></p>
+          <p><strong>Total XP:</strong> <span id="profileXP">-</span></p>
+          <p><strong>Total Calculations:</strong> <span id="profileCalcs">-</span></p>
+          <p><strong>Average Score:</strong> <span id="profileAverage">-</span></p>
+          <p><strong>Join Date:</strong> <span id="profileJoinDate">-</span></p>
+        </article>
+      </section>
+
+      <!-- Admin -->
+      <section id="adminSection" class="content-section">
+        <div class="cards-grid stats-grid">
+          <article class="card glass">
+            <h4>Total Users</h4>
+            <p id="adminUsers" class="big-number">0</p>
+          </article>
+          <article class="card glass">
+            <h4>Average Carbon</h4>
+            <p id="adminAverage" class="big-number">0</p>
+          </article>
+          <article class="card glass">
+            <h4>Most Eco-Friendly</h4>
+            <p id="adminEcoStudent" class="big-number mini">-</p>
+          </article>
+          <article class="card glass">
+            <h4>Campus Reduction</h4>
+            <p id="adminReduction" class="big-number">0%</p>
+          </article>
+        </div>
+        <article class="card glass">
+          <div class="card-title-row">
+            <h4>Campus Analytics Snapshot</h4>
+            <span>Carbon distribution model</span>
+          </div>
+          <canvas id="adminChart"></canvas>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating AI Climate Coach Popup -->
+  <button id="floatingChatToggle" class="floating-chat-toggle hidden" type="button" aria-label="Open AI Climate Coach">
+    💬 Climate Coach
+  </button>
+
+  <section id="floatingChatPanel" class="floating-chat-panel glass hidden" aria-live="polite">
+    <header class="floating-chat-header">
+      <div>
+        <h4>AI Climate Coach</h4>
+        <p>Ask anything about carbon footprint</p>
+      </div>
+      <button id="floatingChatClose" class="floating-chat-close" type="button" aria-label="Close chatbot">✕</button>
+    </header>
+
+    <div id="floatingChatQuickActions" class="floating-chat-quick">
+      <button class="quick-chat-btn" type="button" data-query="How can I reduce my carbon score this week?">Lower Score</button>
+      <button class="quick-chat-btn" type="button" data-query="Give me transport tips for campus.">Transport Tips</button>
+      <button class="quick-chat-btn" type="button" data-query="How many trees do I need to offset my score?">Tree Offset</button>
+    </div>
+
+    <div id="floatingChatMessages" class="chat-messages floating-messages"></div>
+    <form id="floatingChatForm" class="chat-form floating-chat-form">
+      <input id="floatingChatInput" type="text" placeholder="Ask your carbon question..." required />
+      <button type="submit" class="primary-btn">Send</button>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
